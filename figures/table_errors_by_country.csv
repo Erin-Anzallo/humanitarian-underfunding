@@ -1,0 +1,11 @@
+,countryCode,rows,observed,predicted,error
+Better funded than predicted,SSD,70,21.4,61.5,-40.1
+Better funded than predicted,RUS,77,29.9,59.7,-29.8
+Better funded than predicted,LBN,79,40.5,60.8,-20.3
+Better funded than predicted,MDG,98,50.0,70.0,-20.0
+Better funded than predicted,IRQ,158,43.7,61.6,-17.9
+More underfunded than predicted,VEN,67,86.6,68.1,18.5
+More underfunded than predicted,HND,86,87.2,69.9,17.3
+More underfunded than predicted,COD,276,72.1,55.8,16.3
+More underfunded than predicted,GTM,80,80.0,64.2,15.8
+More underfunded than predicted,COG,87,74.7,61.3,13.4

@@ -1,0 +1,6 @@
+,Parameters,R2,Adjusted R2,Gain over controls (adjusted R2)
+0. Controls only,27,0.041,0.037,0.0
+1. Sector,45,0.131,0.125,0.088
+2. Country characteristics (3 variables),30,0.048,0.045,0.007
+3. Country fixed effects,109,0.095,0.082,0.045
+4. Sector + country fixed effects,127,0.188,0.174,0.137

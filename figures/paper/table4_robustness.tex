@@ -1,0 +1,20 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & Rows & Gain, sector & Gain, country & Attention & GDP & Governance & AUC, sector & AUC, country \\
+\midrule
+Main model & 7,413 & 0.072 & 0.006 & -6.5*** & -2.8* & 1.1 & 0.688 & 0.600 \\
+Threshold 40\% & 7,413 & 0.067 & 0.006 & -6.8*** & -3.1* & 1.7 & 0.691 & 0.618 \\
+Threshold 80\% & 7,413 & 0.076 & 0.006 & -3.9*** & -1.6 & 1.1 & 0.700 & 0.588 \\
+Continuous funding rate (OLS, capped at 100\%) & 7,413 & 0.102 & 0.011 & 5.0*** & 2.1* & -1.0 & -- & -- \\
+Control of corruption instead of gov. effectiveness & 7,413 & 0.072 & 0.006 & -6.7*** & -2.4 & -0.1 & 0.688 & 0.599 \\
+Share of ReliefWeb reports instead of count & 7,413 & 0.072 & 0.006 & -6.1*** & -2.8* & 1.1 & 0.688 & 0.600 \\
+Same-year characteristics (no lag) & 7,343 & 0.074 & 0.010 & -8.3*** & -2.1 & 1.2 & 0.695 & 0.619 \\
+Without rows with no funding reported & 6,580 & 0.082 & 0.006 & -6.7*** & -2.5 & 1.4 & 0.696 & 0.587 \\
+Without 2000-2005 & 6,365 & 0.072 & 0.006 & -6.2*** & -2.4 & 1.3 & 0.692 & 0.607 \\
+Without appeals with > 60\% unattributed funding & 7,354 & 0.072 & 0.006 & -6.3*** & -3.2* & 1.2 & 0.691 & 0.603 \\
+Without 2000 and 2002 (filled governance) & 7,123 & 0.072 & 0.006 & -6.2*** & -2.7* & 1.1 & 0.696 & 0.610 \\
+Without funding rates above 1,000\% & 7,394 & 0.071 & 0.006 & -6.2*** & -2.8* & 1.0 & 0.690 & 0.604 \\
+Without 2025 & 6,982 & 0.076 & 0.005 & -6.0*** & -2.7 & 1.0 & 0.688 & 0.593 \\
+Without GDP (keeps South Sudan, Yemen, Syria...) & 7,786 & 0.071 & 0.006 & -6.8*** & -- & 0.5 & 0.685 & 0.600 \\
+\bottomrule
+\end{tabular}
