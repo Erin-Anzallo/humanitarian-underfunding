@@ -24,6 +24,7 @@ gradient boosting.
    | `04_logistic_regression.ipynb` | Logistic regressions (sector vs country characteristics), marginal effects, country-grouped cross-validation|
    | `05_gradient_boosting.ipynb` | Gradient boosting with nested country-grouped cross-validation, comparison with the logistic regression, permutation importance |
    | `06_robustness.ipynb` | Robustness checks (14 versions of the main analysis) and sector × period interaction (about 30 seconds)
+   | `07_figures.ipynb` | All figures and LaTeX tables of the paper, from the saved results (a few seconds) |
 All notebooks run in the Nuvolos workspace. Approximate running time: TODO.
 
 ### ReliefWeb appname
