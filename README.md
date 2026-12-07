@@ -18,7 +18,7 @@ gradient boosting.
 
    | Notebook | What it does |
    |---|---|
-   | `01_get_data.ipynb` | Downloads the number of ReliefWeb reports per country and year (see below) |
+   | `01_get_data.ipynb` downloads the ReliefWeb counts only if `data/raw/reliefweb_counts.csv` does not exist and an appname is set in `.env`; otherwise it uses the saved file. To download again, delete that file first.
    | `02_clean.ipynb` | Cleans the OCHA data, merges country characteristics (t−1) and saves the analysis table |
    | `03_explore.ipynb` | Descriptive statistics and figures: funding rate, underfunding by sector, over time and by quintile of country characteristics |
    | `04_logistic_regression.ipynb` | Logistic regressions (sector vs country characteristics), marginal effects, country-grouped cross-validation|

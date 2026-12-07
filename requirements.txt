@@ -1,7 +1,10 @@
-pandas
-numpy
-scikit-learn
-statsmodels
-matplotlib
-requests
-python-dotenv
+# Versions used to produce the results (Nuvolos, Python 3.12)
+pandas==2.3.3
+numpy==2.3.5
+scikit-learn==1.8.0
+statsmodels==0.15.0
+matplotlib==3.10.8
+scipy==1.16.3
+patsy==1.0.3
+requests==2.32.5
+python-dotenv==1.1.0

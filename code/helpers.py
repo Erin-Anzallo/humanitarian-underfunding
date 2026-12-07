@@ -1,17 +1,21 @@
 """Functions used in several notebooks of the project.
 
-Generated with Claude (Anthropic): find the repository folder and read
-World Bank DataBank CSV exports into a long country-year table.
+Generated with Claude (Anthropic): every function in this file was written with
+Claude and reviewed by the author; each docstring says what the function does.
 """
 import os
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
+# files and data :
+
 def find_root():
     """Find the repository folder (the one containing data/raw and code/),
-    whatever folder Jupyter started the kernel in."""
+    whatever folder Jupyter started the kernel in.
+    Generated with Claude (Anthropic)."""
     def is_root(folder):
         return (folder / "data" / "raw").is_dir() and (folder / "code").is_dir()
 
@@ -40,7 +44,8 @@ def find_root():
 def read_worldbank(path):
     """Read a World Bank DataBank CSV export (years in columns) and return a
     long table with one row per country, year and series:
-    countryCode, year, series, value."""
+    countryCode, year, series, value.
+    Generated with Claude (Anthropic)."""
     df = pd.read_csv(path)
 
     # The last lines of the export are notes, with no series code: drop them
@@ -58,46 +63,60 @@ def read_worldbank(path):
                                 "Series Code": "series"})
 
 
-def country_folds(df, n_folds=5):
-    """Assign each row to one of n_folds cross-validation folds, keeping all
-    rows of a country in the same fold (GroupKFold). The same function is used
-    for the logistic regression and the gradient boosting, so both models are
-    evaluated on exactly the same folds."""
-    from sklearn.model_selection import GroupKFold
-    folds = pd.Series(-1, index=df.index)
-    splitter = GroupKFold(n_splits=n_folds)
-    for k, (_, test) in enumerate(splitter.split(df, groups=df["countryCode"])):
-        folds.iloc[test] = k
-    return folds.to_numpy()
+def standardize(data, columns):
+    """Return a copy of data with, for each column, a new column <name>_std
+    (mean 0, standard deviation 1), so that effects read as "+1 standard deviation".
+    Generated with Claude (Anthropic)."""
+    data = data.copy()
+    for col in columns:
+        data[col + "_std"] = (data[col] - data[col].mean()) / data[col].std()
+    return data
 
 
-# Colours used in every figure of the paper (fixed order for up to 4 series)
-BLUE = "#2a78d6"
-SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
-INK, GREY, LIGHT = "#0b0b0b", "#52514e", "#c8c8c4"
+# cross-validation :
+
+def country_folds(df, n_folds=5, seed=None):
+    """Assign each row to one of n_folds cross-validation folds, keeping all rows
+    of a country in the same fold. Countries are taken from the largest to the
+    smallest (seed=None) or in a random order (seed = an integer), and each one goes
+    to the fold that has the fewest rows so far, so that folds have similar sizes.
+    Written without scikit-learn so that the folds are the same with every version.
+    Generated with Claude (Anthropic)."""
+    sizes = df.groupby("countryCode").size()             # sorted by country code
+    if seed is None:
+        order = sizes.sort_values(ascending=False, kind="stable").index
+    else:
+        order = np.random.default_rng(seed).permutation(sizes.index)
+    load = [0] * n_folds
+    fold_of = {}
+    for code in order:
+        k = int(np.argmin(load))                         # first fold with fewest rows
+        fold_of[code] = k
+        load[k] += sizes[code]
+    return df["countryCode"].map(fold_of).to_numpy()
 
 
-def set_style():
-    """Same look for every figure: light grid, no top/right frame, grey axes."""
-    import matplotlib.pyplot as plt
-    plt.rcParams.update({
-        "figure.dpi": 120, "savefig.dpi": 300, "savefig.bbox": "tight",
-        "font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10,
-        "axes.spines.top": False, "axes.spines.right": False,
-        "axes.edgecolor": GREY, "axes.labelcolor": INK, "text.color": INK,
-        "xtick.color": GREY, "ytick.color": GREY,
-        "axes.grid": True, "grid.color": "#e6e6e3", "grid.linewidth": 0.6,
-        "axes.axisbelow": True, "legend.frameon": False,
-    })
+def logit_cv(formula, data, folds):
+    """Predicted probability of each row from a logistic regression estimated on
+    the other folds only (rows of countries the model has not seen).
+    Generated with Claude (Anthropic)."""
+    import statsmodels.formula.api as smf
+    pred = pd.Series(np.nan, index=data.index)
+    for k in np.unique(folds):
+        train, test = data[folds != k], data[folds == k]
+        pred[test.index] = smf.logit(formula, data=train).fit(disp=False).predict(test)
+    return pred
 
+
+# results
 
 def sector_effects(model, data, reference="Food Security", column="cluster"):
     """Average effect of each sector compared with the reference sector, in
     percentage points, for a logistic regression estimated with a formula.
     Every row is set to the sector, then to the reference sector, and the
     predicted probabilities are compared; standard errors by the delta method,
-    using the model's (country-clustered) covariance matrix."""
-    import numpy as np
+    using the model's (country-clustered) covariance matrix.
+    Generated with Claude (Anthropic)."""
     from patsy import build_design_matrices
     from scipy.stats import norm
 
@@ -122,3 +141,26 @@ def sector_effects(model, data, reference="Food Security", column="cluster"):
                         "95% CI, high": 100 * (effect + 1.96 * se),
                         "p-value": 2 * (1 - norm.cdf(abs(effect / se)))}
     return pd.DataFrame(rows).T
+
+
+# figures
+
+# Colours used in every figure (fixed order for up to 4 series)
+BLUE = "#2a78d6"
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
+INK, GREY, LIGHT = "#0b0b0b", "#52514e", "#c8c8c4"
+
+
+def set_style():
+    """Same look for every figure: light grid, no top/right frame, grey axes.
+    Generated with Claude (Anthropic)."""
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({
+        "figure.dpi": 120, "savefig.dpi": 300, "savefig.bbox": "tight",
+        "font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.edgecolor": GREY, "axes.labelcolor": INK, "text.color": INK,
+        "xtick.color": GREY, "ytick.color": GREY,
+        "axes.grid": True, "grid.color": "#e6e6e3", "grid.linewidth": 0.6,
+        "axes.axisbelow": True, "legend.frameon": False,
+    })
