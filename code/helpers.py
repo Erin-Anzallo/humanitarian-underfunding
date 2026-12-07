@@ -96,15 +96,36 @@ def country_folds(df, n_folds=5, seed=None):
     return df["countryCode"].map(fold_of).to_numpy()
 
 
-def logit_cv(formula, data, folds):
+def appeal_folds(df, n_folds=5, seed=0):
+    """Assign each row to one of n_folds folds, keeping all rows of an appeal
+    together and spreading the appeals of each country over the folds: inside each
+    country the appeals are numbered in a random order and
+    fold = (number + random shift) mod n_folds. A country with at least two
+    appeals is therefore always seen in training.
+    Generated with Claude (Anthropic)."""
+    rng = np.random.default_rng(seed)
+    fold_of = {}
+    for country, appeals in df.groupby("countryCode")["id"].unique().items():
+        shift = rng.integers(n_folds)
+        for number, appeal in enumerate(rng.permutation(appeals)):
+            fold_of[appeal] = (number + shift) % n_folds
+    return df["id"].map(fold_of).to_numpy()
+
+
+def logit_cv(formula, data, folds, known=None):
     """Predicted probability of each row from a logistic regression estimated on
-    the other folds only (rows of countries the model has not seen).
+    the other folds only. With known="countryCode", rows whose country is not in
+    the training folds are left empty (NaN), so that a model with country fixed
+    effects can be compared with the others on the same rows.
     Generated with Claude (Anthropic)."""
     import statsmodels.formula.api as smf
     pred = pd.Series(np.nan, index=data.index)
     for k in np.unique(folds):
         train, test = data[folds != k], data[folds == k]
-        pred[test.index] = smf.logit(formula, data=train).fit(disp=False).predict(test)
+        if known is not None:
+            test = test[test[known].isin(train[known])]
+        model = smf.logit(formula, data=train).fit(disp=False, maxiter=200)
+        pred[test.index] = model.predict(test)
     return pred
 
 

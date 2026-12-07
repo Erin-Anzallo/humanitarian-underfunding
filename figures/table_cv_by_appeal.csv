@@ -1,0 +1,8 @@
+,mean,std,min,max
+0. Controls only,0.596,0.003,0.59,0.598
+1. Sector,0.693,0.002,0.689,0.695
+2. Country,0.605,0.003,0.601,0.609
+3. Sector + country,0.704,0.002,0.701,0.706
+4. Country fixed effects,0.64,0.002,0.638,0.643
+5. Sector + country fixed effects,0.724,0.002,0.722,0.726
+Sector minus country FE,0.053,0.002,0.051,0.055

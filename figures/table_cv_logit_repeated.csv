@@ -1,0 +1,6 @@
+,mean,std,min,max
+0. Controls only,0.595,0.004,0.584,0.601
+1. Sector,0.689,0.003,0.683,0.695
+2. Country,0.601,0.006,0.589,0.612
+3. Sector + country,0.698,0.004,0.69,0.705
+Sector minus country,0.088,0.004,0.081,0.096
