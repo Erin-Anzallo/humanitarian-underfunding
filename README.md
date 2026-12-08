@@ -21,13 +21,13 @@ it receives less than 50% of its requirements.
 
    | Notebook | What it does | Running time |
    |---|---|---|
-   | `01_get_data.ipynb` | Downloads the ReliefWeb counts only if `data/raw/reliefweb_counts.csv` does not exist and an appname is set in `.env`; otherwise it uses the saved file (see below) | a few seconds |
+   | `01_get_data.ipynb` | Downloads the ReliefWeb counts only if `data/raw/reliefweb_counts.csv` does not exist and an appname is set in `.env`; otherwise it uses the saved file (see below) | about 30 seconds |
    | `02_clean.ipynb` | Cleans the OCHA data, merges country characteristics (t−1) and saves the analysis tables | a few seconds |
-   | `03_explore.ipynb` | Descriptive statistics and figures: funding rate, underfunding by sector, over time and by quintile of country characteristics | a few seconds |
-   | `04_logistic_regression.ipynb` | Logistic regressions (sector vs country characteristics), sector effects, country-grouped cross-validation (repeated on 20 splits), appeal-grouped cross-validation with country fixed effects, error analysis | about 4 minutes |
-   | `05_gradient_boosting.ipynb` | Gradient boosting with nested country-grouped cross-validation, comparison with the logistic regression (repeated on 10 splits), permutation importance, partial dependence | about 12 minutes |
-   | `06_robustness.ipynb` | 15 versions of the main analysis (thresholds, variables, samples, an alternative allocation of unattributed funding), sector × period interaction, country and appeal fixed effects | about 4 minutes |
-   | `07_figures.ipynb` | All figures and LaTeX tables of the paper, from the saved results; no model is estimated | a few seconds |
+   | `03_explore.ipynb` | Descriptive statistics and figures: funding rate, underfunding by sector, over time and by quintile of country characteristics | about 15 seconds |
+   | `04_logistic_regression.ipynb` | Logistic regressions (sector vs country characteristics), sector effects, country-grouped cross-validation (repeated on 20 splits), appeal-grouped cross-validation with country fixed effects, error analysis | about 3 minutes |
+   | `05_gradient_boosting.ipynb` | Gradient boosting with nested country-grouped cross-validation, comparison with the logistic regression (repeated on 10 splits), permutation importance, partial dependence | about 13 minutes |
+   | `06_robustness.ipynb` | 15 versions of the main analysis (thresholds, variables, samples, an alternative allocation of unattributed funding), sector × period interaction, country and appeal fixed effects | about 1 minute |
+   | `07_figures.ipynb` | All figures and LaTeX tables of the paper, from the saved results; no model is estimated | about 10 seconds |
 
    Total: about 20 minutes on the Nuvolos workspace. Notebooks 02 to 06 must be run before 07,
    which only reads their results.
