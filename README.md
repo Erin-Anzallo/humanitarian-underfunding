@@ -29,7 +29,7 @@ it receives less than 50% of its requirements.
    | `06_robustness.ipynb` | 15 versions of the main analysis (thresholds, variables, samples, an alternative allocation of unattributed funding), sector × period interaction, country and appeal fixed effects | about 4 minutes |
    | `07_figures.ipynb` | All figures and LaTeX tables of the paper, from the saved results; no model is estimated | a few seconds |
 
-   Total: about 20 minutes on the Nuvolos workspace. Notebooks 04 to 06 must be run before 07,
+   Total: about 20 minutes on the Nuvolos workspace. Notebooks 02 to 06 must be run before 07,
    which only reads their results.
 
 `code/helpers.py` holds the functions used by several notebooks (country and appeal folds,
@@ -102,8 +102,10 @@ paper.pdf                 research paper
 
 ## Use of AI
 
-The code was written with Claude and Claude Code (Anthropic) and reviewed by the author.
-Each notebook and `helpers.py` says so at the top; the paper describes this use in an appendix.
+All choices were made by me, Erin Anzallo. The code was written with Claude (Anthropic), 
+and reviewed, run and checked by me. Each notebook and `helpers.py`
+says at the top what Claude was asked to produce; the paper describes this use in an
+appendix.
 
 ## Licence
 
